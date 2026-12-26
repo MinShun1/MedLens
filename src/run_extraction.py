@@ -1,6 +1,6 @@
 """Pipeline step 2: extract structured fields from the OCR text.
 
-Usage: python -m src.extraction_dataset
+Usage: python -m src.run_extraction
 """
 
 import argparse
@@ -61,7 +61,7 @@ def main() -> None:
     setup_logging()
 
     if not args.input.is_file():
-        raise SystemExit(f"OCR results not found: {args.input}. Run: python -m src.ocr_dataset")
+        raise SystemExit(f"OCR results not found: {args.input}. Run: python -m src.run_ocr")
 
     # An image without readable text is stored as an empty cell.
     ocr_df = pd.read_csv(args.input).dropna(subset=["ocr_text"])

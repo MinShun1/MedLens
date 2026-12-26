@@ -4,10 +4,10 @@ import pandas as pd
 import pytest
 from PIL import Image
 
-from src import build_index, ocr, ocr_dataset
-from src.extraction_dataset import extract_dataset
+from src import build_index, ocr, run_ocr
 from src.indexing import load_knowledge_base
 from src.information_extraction import ExtractionError, parse_json_response
+from src.run_extraction import extract_dataset
 
 
 def test_clean_ocr_text():
@@ -44,7 +44,7 @@ def test_unreadable_images_are_skipped(monkeypatch, tmp_path):
     documents = pd.DataFrame({
         "filename": ["good.jpg", "broken.jpg", "absent.jpg"], "document_type": ["bill"] * 3,
     })
-    result = ocr_dataset.ocr_dataset(documents, tmp_path)
+    result = run_ocr.ocr_dataset(documents, tmp_path)
     assert result.to_dict("records") == [
         {"filename": "good.jpg", "document_type": "bill", "ocr_text": "Total: 5"}
     ]

@@ -83,8 +83,8 @@ Retrieval and generation are separate calls, so the page can show which records 
 
 | Module | Responsibility |
 | --- | --- |
-| `src/ocr.py`, `src/ocr_dataset.py` | Step 1: OCR of the images |
-| `src/information_extraction.py`, `src/extraction_dataset.py` | Step 2: structured extraction |
+| `src/ocr.py`, `src/run_ocr.py` | Step 1: OCR of the images |
+| `src/information_extraction.py`, `src/run_extraction.py` | Step 2: structured extraction |
 | `src/build_index.py` | Step 3: embedding and indexing |
 
 ## Retrieval routes

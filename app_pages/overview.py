@@ -82,7 +82,7 @@ with st.container(border=True, key="wrap-stage"):
                 "Tesseract OCR converts each scanned bill or discharge summary into text. "
                 "Runs of whitespace are collapsed into single spaces, and spaces before colons are removed."
             )
-            st.caption("Code: `src/ocr.py`, `src/ocr_dataset.py`")
+            st.caption("Code: `src/ocr.py`, `src/run_ocr.py`")
         with example_col:
             st.info(
                 "The scanned images and their OCR text are not part of this repository, so there is no "
@@ -96,7 +96,7 @@ with st.container(border=True, key="wrap-stage"):
                 "Gemini 3.5 Flash-Lite turns the OCR text into structured JSON: hospital, patient, "
                 "diagnosis, procedures, medications, insurance and charges."
             )
-            st.caption("Code: `src/information_extraction.py`, `src/extraction_dataset.py`")
+            st.caption("Code: `src/information_extraction.py`, `src/run_extraction.py`")
         with example_col:
             st.caption(f"`{example['filename']}`, as extracted. {components.MASKING_NOTE}")
             st.json(masked_prediction(example), expanded=1)

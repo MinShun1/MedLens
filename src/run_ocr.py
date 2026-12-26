@@ -1,6 +1,6 @@
 """Pipeline step 1: run OCR on a folder of document images.
 
-Usage: python -m src.ocr_dataset
+Usage: python -m src.run_ocr
 """
 
 import argparse

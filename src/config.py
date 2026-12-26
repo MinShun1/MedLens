@@ -14,7 +14,7 @@ INDEX_PATH = INDEX_DIR / "medical_index.faiss"
 METADATA_PATH = INDEX_DIR / "metadata.pkl"
 
 # The dataset behind the shipped index.
-EXTRACTION_DATASET_PATH = DATA_DIR / "extraction_results_final_1000.json"
+EXTRACTION_DATASET_PATH = DATA_DIR / "extraction_results_1000.json"
 
 # Files written by the offline pipeline. They never overwrite the shipped dataset.
 OCR_RESULTS_PATH = DATA_DIR / "ocr_results.csv"

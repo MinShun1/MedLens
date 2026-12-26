@@ -32,7 +32,7 @@ pages = {
 
 state.init()
 components.load_styles()
-st.logo(str(ROOT / "assets" / "logo.svg"), icon_image=str(ROOT / "assets" / "logo-mark.svg"), size="large")
+st.logo(str(ROOT / "assets" / "logo.svg"), icon_image=str(ROOT / "assets" / "logo_mark.svg"), size="large")
 page = st.navigation(pages, position="sidebar")
 components.render_rail_status()
 page.run()

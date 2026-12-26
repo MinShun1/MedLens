@@ -4,7 +4,7 @@
 
 MedLens answers plain-language questions about 1,000 synthetic medical bills and discharge summaries. Every answer shows which records it used and how they were found.
 
-![The MedLens Overview page](assets/screenshots/overview.png)
+![The MedLens Overview page](docs/screenshots/overview.png)
 
 > **For education and research only.** MedLens does not provide medical diagnosis, treatment or professional advice, and has not been validated for clinical use. The records are synthetic.
 
@@ -35,9 +35,9 @@ MedLens answers plain-language questions about 1,000 synthetic medical bills and
 
 | Assistant: the answer and its evidence | Documents: search, filters and one record |
 | --- | --- |
-| ![An answered question with its evidence panel](assets/screenshots/assistant.png) | ![The Documents page](assets/screenshots/documents.png) |
+| ![An answered question with its evidence panel](docs/screenshots/assistant.png) | ![The Documents page](docs/screenshots/documents.png) |
 | **Retrieval insights: how the records scored** | **System: what is loaded and how it works** |
-| ![The Retrieval insights page](assets/screenshots/retrieval.png) | ![The System page](assets/screenshots/system.png) |
+| ![The Retrieval insights page](docs/screenshots/retrieval.png) | ![The System page](docs/screenshots/system.png) |
 
 ## Tech stack
 
@@ -67,13 +67,13 @@ MedLens/
 │   ├── prompt.py, results.py     Instructions, and what an answer contains
 │   ├── embedding.py, indexing.py Gemini client, FAISS index
 │   ├── ui/                       Shared interface parts, charts and session state
-│   ├── ocr.py, ocr_dataset.py    Pipeline step 1: read the images
-│   ├── information_extraction.py, extraction_dataset.py   Step 2: extract the fields
+│   ├── ocr.py, run_ocr.py        Pipeline step 1: read the images
+│   ├── information_extraction.py, run_extraction.py       Step 2: extract the fields
 │   └── build_index.py            Step 3: build the index
 ├── data/                         The 1,000 extracted records (JSON)
 ├── index/                        FAISS index and metadata, ready to use
-├── assets/                       Stylesheet, logo and screenshots
-├── docs/architecture.md          Modules, request sequence and failure handling
+├── assets/                       Stylesheet and logo
+├── docs/                         Architecture notes and screenshots
 ├── tests/                        Offline test suite
 ├── .streamlit/config.toml        Theme and server settings
 ├── .env.example                  Template for the API key
@@ -171,8 +171,8 @@ It makes 1,000 embedding requests with your key and takes at least 11 minutes, b
 To start from your own images, install [Tesseract](https://tesseract-ocr.github.io/tessdoc/Installation.html) and prepare a CSV with the columns `filename` and `document_type`:
 
 ```powershell
-.\.venv\Scripts\python.exe -m src.ocr_dataset --documents data/documents.csv --images data/images
-.\.venv\Scripts\python.exe -m src.extraction_dataset
+.\.venv\Scripts\python.exe -m src.run_ocr --documents data/documents.csv --images data/images
+.\.venv\Scripts\python.exe -m src.run_extraction
 .\.venv\Scripts\python.exe -m src.build_index --input data/extraction_results.json
 ```
 
@@ -251,9 +251,9 @@ These files are adaptations of the dataset, so they are shared under **CC BY-SA 
 
 | Path | Changes from the dataset |
 | --- | --- |
-| `data/extraction_results_final_1000.json` | The images were read with Tesseract, and Gemini extracted the fields |
+| `data/extraction_results_1000.json` | The images were read with Tesseract, and Gemini extracted the fields |
 | `index/metadata.pkl` | The same fields, plus each record written out as text |
 | `index/medical_index.faiss` | One embedding vector per record, computed from that text |
-| `assets/screenshots/*.png` | Pictures of the app showing records, with identifiers masked |
+| `docs/screenshots/*.png` | Pictures of the app showing records, with identifiers masked |
 
 **Everything else, including the source code,** is under the [MIT License](LICENSE), copyright (c) 2026 MinShun1.
