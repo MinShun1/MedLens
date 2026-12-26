@@ -1,0 +1,16 @@
+# Application
+streamlit>=1.52,<1.66
+google-genai>=1.50,<4
+faiss-cpu>=1.12,<2
+numpy>=2.0,<3
+pandas>=2.2,<4
+altair>=6.2,<7
+python-dotenv>=1.0,<2
+
+# Offline pipeline (OCR, extraction, indexing)
+pillow>=11,<14
+pytesseract>=0.3.13,<0.4
+tqdm>=4.66,<5
+
+# Tests
+pytest>=8,<10

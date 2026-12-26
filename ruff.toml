@@ -1,0 +1,2 @@
+# Settings for `ruff check .` (a development tool; not needed to run the app).
+line-length = 120

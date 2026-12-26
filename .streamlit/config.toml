@@ -1,0 +1,59 @@
+[server]
+# Only this computer can open the app. To share it on a network on purpose, run:
+# streamlit run app.py --server.address 0.0.0.0
+address = "localhost"
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+
+[theme]
+base = "light"
+font = "'Atkinson Hyperlegible Next':https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&display=swap, sans-serif"
+headingFont = "'Bricolage Grotesque':https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&display=swap, sans-serif"
+codeFont = "'Atkinson Hyperlegible Mono':https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&display=swap, monospace"
+baseFontSize = 16
+headingFontSizes = ["2rem", "1.5rem", "1.25rem"]
+baseRadius = "8px"
+showWidgetBorder = true
+primaryColor = "#1B3350"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F1F6F3"
+textColor = "#1B3350"
+borderColor = "#7A93A3"
+linkColor = "#1C6A86"
+codeTextColor = "#1B3350"
+codeBackgroundColor = "#EAF1F4"
+dataframeBorderColor = "#D3DFE3"
+dataframeHeaderBackgroundColor = "#E2EFF5"
+greenColor = "#2F7A5F"
+greenBackgroundColor = "#C2DECF"
+greenTextColor = "#1B3350"
+blueColor = "#3E86A3"
+blueBackgroundColor = "#E2EFF5"
+blueTextColor = "#1B3350"
+violetColor = "#C4583F"
+violetBackgroundColor = "#FBE0D5"
+violetTextColor = "#7A2E1D"
+yellowColor = "#D9A03A"
+yellowBackgroundColor = "#FFE9B8"
+yellowTextColor = "#4A3607"
+orangeColor = "#D9822B"
+orangeBackgroundColor = "#FFE9B8"
+orangeTextColor = "#4A3607"
+redColor = "#B9462F"
+redBackgroundColor = "#FBE0D5"
+redTextColor = "#7A2E1D"
+grayColor = "#8FA4AE"
+grayBackgroundColor = "#E4EBEE"
+grayTextColor = "#3D5469"
+
+# The bedside rail: the wall behind the navigation.
+[theme.sidebar]
+primaryColor = "#1B3350"
+backgroundColor = "#C2DECF"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#1B3350"
+borderColor = "#7A93A3"

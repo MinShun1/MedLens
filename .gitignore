@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environment
+.venv/
+venv/
+env/
+
+# Environment Variables
+.env
+.env.*
+!.env.example
+
+# Editors and personal settings
+.vscode/
+.idea/
+*.local
+*.local.*
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Operating systems
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+
+# Streamlit Secrets
+.streamlit/secrets.toml
+
+# Python Cache
+.pytest_cache/
+.mypy_cache/
+
+# Build Files
+build/
+dist/
+*.egg-info/
+
+# Pipeline output and temporary files
+data/ocr_results.csv
+data/extraction_results.json
+index/*.new
+.ruff_cache/
